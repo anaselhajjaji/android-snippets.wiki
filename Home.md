@@ -1,5 +1,17 @@
 # Export the application certificate key hash programmatically
-
+`try {
+    PackageInfo info = getPackageManager().getPackageInfo(
+            getPackageName(),
+            PackageManager.GET_SIGNATURES);
+    for (Signature signature : info.signatures) {
+        MessageDigest md = MessageDigest.getInstance("SHA");
+        md.update(signature.toByteArray());
+        String keyHash = Base64.encodeToString(md.digest(), Base64.DEFAULT);
+        Log.d("KeyHash:", keyHash);
+    }
+} catch (PackageManager.NameNotFoundException e) {
+} catch (NoSuchAlgorithmException e) {
+}`
 
 
 
