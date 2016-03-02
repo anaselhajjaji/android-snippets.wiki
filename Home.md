@@ -1,5 +1,6 @@
 # Export the application certificate key hash programmatically
-`try {
+```java
+try {
     PackageInfo info = getPackageManager().getPackageInfo(
             getPackageName(),
             PackageManager.GET_SIGNATURES);
@@ -11,7 +12,8 @@
     }
 } catch (PackageManager.NameNotFoundException e) {
 } catch (NoSuchAlgorithmException e) {
-}`
+}
+```
 
 
 
