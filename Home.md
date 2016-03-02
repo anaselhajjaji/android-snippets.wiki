@@ -1,1 +1,2 @@
-Welcome to the android-snippets wiki!
+# Export the application certificate key hash programmatically
+
